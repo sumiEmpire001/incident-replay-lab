@@ -1,0 +1,3 @@
+# C++11 incident replay companion
+
+This deterministic core accepts already-parsed UTC epoch-second events. It validates IDs, timestamps and bounded threshold/window configuration, stable-sorts input, resets failure history on successful login and emits once at the threshold within a sliding window. The Python implementation remains authoritative for timezone-aware ISO-8601 parsing and report serialization. This C++ API deliberately does not parse timestamps or perform live authentication monitoring. It is an offline simulation, not an intrusion prevention control. Build with CMake/CTest; production deployment needs bounded per-user storage, eviction policy, privacy controls and clock trust.

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.12)
+project(incident_replay_cpp LANGUAGES CXX)
+enable_testing()
+add_executable(replay_test cpp/tests/replay_test.cpp)
+target_include_directories(replay_test PRIVATE cpp/include)
+set_target_properties(replay_test PROPERTIES CXX_STANDARD 11 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
+add_test(NAME replay_test COMMAND replay_test)
