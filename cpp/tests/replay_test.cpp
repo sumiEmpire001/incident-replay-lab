@@ -1,6 +1,7 @@
 #include "incident/replay.hpp"
 #include <cassert>
 #include <vector>
+#include <sstream>
 int main() {
  using namespace incident;
  std::vector<Event> events;
@@ -25,4 +26,11 @@ int main() {
  events[0].user="";
  assert(!replay(events,2,60,alerts) && alerts.size()==previous.size()); // invalid input preserves output
  assert(!replay(events,0,60,alerts));
+ std::vector<Event> too_many_users;
+ for(std::size_t i=0;i<=MAX_USERS;++i) {
+  std::ostringstream name; name << "user" << i;
+  too_many_users.push_back(Event{name.str(),false,static_cast<long long>(i)});
+ }
+ const std::size_t prior_size=alerts.size();
+ assert(!replay(too_many_users,1,60,alerts) && alerts.size()==prior_size);
 }
