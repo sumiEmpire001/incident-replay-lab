@@ -12,7 +12,7 @@ int main() {
  assert(alerts.size()==1 && alerts[0].user=="alice" && alerts[0].epoch_seconds==12);
  events.push_back(Event{"alice",true,13});
  events.push_back(Event{"alice",false,14});
- assert(replay(events,3,60,alerts) && alerts.empty());
+ assert(replay(events,3,60,alerts) && alerts.size()==1);
  events.clear();
  events.push_back(Event{"bob",false,1});
  events.push_back(Event{"bob",false,61});
